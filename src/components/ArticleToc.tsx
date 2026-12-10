@@ -247,7 +247,7 @@ export default function ArticleToc({ items, activeId }: { items: TocItem[]; acti
         ref={navRef}
         id="article-toc"
         aria-label="目录"
-        className="toc-scroll-container min-h-0 flex-1 overscroll-contain overflow-y-auto pb-8 pr-1"
+        className="toc-scroll-container min-h-0 flex-1 overflow-y-auto overscroll-contain pb-8 pr-1"
       >
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
           目录

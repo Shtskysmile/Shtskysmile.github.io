@@ -10,29 +10,19 @@ import ImagePreview from "@/components/ImagePreview";
 import { pickArt } from "@/lib/anime";
 import { useAnimeArt } from "@/hooks/useAnimeArt";
 import { useCoverArt } from "@/hooks/useCoverArt";
-import { postIndex } from "@/lib/posts";
+import { allPosts, postIndex } from "@/lib/posts";
+import { BLOG_PAGE_SIZE, parsePage, sortPostsByDate, zhTitleCollator } from "@/lib/blog";
 import Pagination from "@/components/Pagination";
 import {
   BLOG_CATEGORIES,
   BLOG_SHELVES,
   DEFAULT_BLOG_CATEGORY,
   HIDDEN_CATEGORY_ID,
+  SITE_NAME,
+  SITE_URL,
 } from "@/lib/constants";
-import type { BlogPost } from "@/types/content";
-import blogsData from "@content/blogs.json";
 
-const allPosts = blogsData as BlogPost[];
-const SITE_NAME = "Shtskysmile 的个人主页";
-const BASE_URL = "https://shtskysmile.github.io";
-
-/** 每页条数 */
-const PAGE_SIZE = 8;
-const titleCollator = new Intl.Collator("zh-CN", { sensitivity: "base", numeric: true });
-
-function parsePage(value: string | null): number {
-  const n = Number(value);
-  return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1;
-}
+const BASE_URL = SITE_URL;
 
 export default function CategoryPage() {
   const { categoryId } = useParams<{ categoryId: string }>();
@@ -54,7 +44,7 @@ export default function CategoryPage() {
     () =>
       category
         ? [...(BLOG_SHELVES[category.id] ?? [])].sort((a, b) =>
-            titleCollator.compare(a.name, b.name),
+            zhTitleCollator.compare(a.name, b.name),
           )
         : [],
     [category],
@@ -67,15 +57,12 @@ export default function CategoryPage() {
     if (selectedShelf?.sort === "fixed") {
       return [...selected].sort((a, b) => (a.shelfOrder ?? 0) - (b.shelfOrder ?? 0));
     }
-    return [...selected].sort((a, b) => {
-      const diff = new Date(a.publishDate).getTime() - new Date(b.publishDate).getTime();
-      return sortMode === "newest" ? -diff : diff;
-    });
+    return sortPostsByDate(selected, sortMode);
   }, [categoryPosts, selectedShelf, selectedShelfId, sortMode]);
 
-  const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(posts.length / BLOG_PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
-  const visible = posts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const visible = posts.slice((currentPage - 1) * BLOG_PAGE_SIZE, currentPage * BLOG_PAGE_SIZE);
   // 下标 0..len-1 留给文章卡片，头图取最后一张，否则会和某篇的封面重复
   const heroArt = pickArt(animeArt, allPosts.length);
   const heroCover = useCoverArt(heroArt);
@@ -120,7 +107,7 @@ export default function CategoryPage() {
           <meta name="description" content="深渊区域正在施工，稍后再来看看吧。" />
           <link rel="canonical" href={canonical} />
         </Helmet>
-        <main className="surface-panel mx-auto my-6 flex min-h-80 w-[calc(100%-2rem)] max-w-6xl flex-col items-center justify-center rounded-2xl p-8 text-center sm:p-12">
+        <div className="surface-panel mx-auto my-6 flex min-h-80 w-[calc(100%-2rem)] max-w-6xl flex-col items-center justify-center rounded-2xl p-8 text-center sm:p-12">
           <span className="mb-4 text-5xl" aria-hidden="true">
             🚧
           </span>
@@ -136,7 +123,7 @@ export default function CategoryPage() {
           >
             返回全部文章
           </Link>
-        </main>
+        </div>
       </>
     );
   }
@@ -272,9 +259,7 @@ export default function CategoryPage() {
           <div className="mb-4 flex justify-end">
             <button
               type="button"
-              onClick={() =>
-                setSortMode((mode) => (mode === "newest" ? "oldest" : "newest"))
-              }
+              onClick={() => setSortMode((mode) => (mode === "newest" ? "oldest" : "newest"))}
               className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-200"
               aria-label={`切换排序方式，当前为${sortMode === "newest" ? "最新优先" : "最早优先"}`}
             >

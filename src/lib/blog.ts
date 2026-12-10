@@ -1,4 +1,26 @@
-/** Shared blog utilities – date formatting, reading time, slug extraction */
+/** Shared blog utilities – date formatting, reading time, slug extraction, list helpers */
+
+export const BLOG_PAGE_SIZE = 8;
+
+export const zhTitleCollator = new Intl.Collator("zh-CN", {
+  sensitivity: "base",
+  numeric: true,
+});
+
+export function parsePage(value: string | null): number {
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1;
+}
+
+export function sortPostsByDate<T extends { publishDate: string }>(
+  posts: readonly T[],
+  mode: "newest" | "oldest",
+): T[] {
+  return [...posts].sort((a, b) => {
+    const diff = new Date(a.publishDate).getTime() - new Date(b.publishDate).getTime();
+    return mode === "newest" ? -diff : diff;
+  });
+}
 
 export function formatRelativeDate(dateStr: string): string {
   const date = new Date(dateStr);

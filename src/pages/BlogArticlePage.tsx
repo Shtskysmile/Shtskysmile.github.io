@@ -16,13 +16,10 @@ import ImagePreview from "@/components/ImagePreview";
 import { pickArt } from "@/lib/anime";
 import { useAnimeArt } from "@/hooks/useAnimeArt";
 import { useCoverArt } from "@/hooks/useCoverArt";
-import { postIndex } from "@/lib/posts";
-import { formatRelativeDate, formatAbsoluteDate, coverSeed } from "@/lib/blog";
-import type { BlogPost } from "@/types/content";
-import blogsData from "@content/blogs.json";
+import { allPosts, postIndex } from "@/lib/posts";
+import { blogSlug, formatRelativeDate, formatAbsoluteDate, coverSeed } from "@/lib/blog";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/constants";
 import { Helmet } from "react-helmet-async";
-
-const allPosts = blogsData as BlogPost[];
 
 export default function BlogArticlePage() {
   const { slug } = useParams<{ slug: string }>();
@@ -32,18 +29,16 @@ export default function BlogArticlePage() {
   const articleRef = useRef<HTMLElement>(null);
   const { items: tocItems, activeId } = useArticleToc(articleRef, markdown);
 
-  const post = allPosts.find((p) => p.blogUrl.replace(/\.md$/, "") === slug);
+  const post = allPosts.find((p) => blogSlug(p.blogUrl) === slug);
   const animeArt = useAnimeArt(allPosts.length + 2);
   const art = post ? pickArt(animeArt, postIndex(post.blogUrl)) : undefined;
   const cover = useCoverArt(art);
-  const siteName = "Shtskysmile 的个人主页";
-  const baseUrl = "https://shtskysmile.github.io";
-  const canonicalUrl = post
-    ? `${baseUrl}/blogs/${post.blogUrl.replace(/\.md$/, "")}`
-    : `${baseUrl}/blogs`;
+  const siteName = SITE_NAME;
+  const baseUrl = SITE_URL;
+  const canonicalUrl = post ? `${baseUrl}/blogs/${blogSlug(post.blogUrl)}` : `${baseUrl}/blogs`;
   const ogImageUrl = post?.thumbnail
     ? `${baseUrl}/images/blog/${post.thumbnail}`
-    : `${baseUrl}/images/covers/cover.jpg`;
+    : DEFAULT_OG_IMAGE;
 
   useEffect(() => {
     if (!post) {

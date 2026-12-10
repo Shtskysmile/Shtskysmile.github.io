@@ -7,23 +7,10 @@ import SitePurpose from "@/components/SitePurpose";
 import BackToTop from "@/components/BackToTop";
 import Skeleton from "@/components/ui/Skeleton";
 import { useLenis } from "@/hooks/useLenis";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/constants";
 
-// 项目板块暂时隐藏，需要时取消下面这行注释
-// const ProjectList = lazy(() => import("@/components/ProjectList"));
 const BlogList = lazy(() => import("@/components/BlogList"));
 const Live2DWidget = lazy(() => import("@/components/Live2DWidget"));
-
-// 项目板块暂时隐藏，需要时取消整段注释
-// function ProjectListFallback() {
-//   return (
-//     <div className="flex flex-col gap-4">
-//       <Skeleton className="h-8 w-48" />
-//       {Array.from({ length: 3 }).map((_, i) => (
-//         <Skeleton key={i} className="h-32 w-full" />
-//       ))}
-//     </div>
-//   );
-// }
 
 function BlogListFallback() {
   return (
@@ -55,33 +42,30 @@ export default function HomePage() {
   return (
     <>
       <Helmet>
-        <title>Shtskysmile 的个人主页</title>
-        <meta name="description" content="Shtskysmile 的个人主页 - 记录我的项目、技能与文章。" />
-        <link rel="canonical" href="https://shtskysmile.github.io/" />
+        <title>{SITE_NAME}</title>
+        <meta name="description" content={`${SITE_NAME} - 记录我的项目、技能与文章。`} />
+        <link rel="canonical" href={`${SITE_URL}/`} />
 
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Shtskysmile 的个人主页" />
+        <meta property="og:title" content={SITE_NAME} />
         <meta property="og:description" content="记录我的项目、技能与文章。" />
-        <meta property="og:url" content="https://shtskysmile.github.io/" />
-        <meta property="og:image" content="https://shtskysmile.github.io/images/covers/cover.jpg" />
+        <meta property="og:url" content={`${SITE_URL}/`} />
+        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
         <meta property="og:image:width" content="1280" />
         <meta property="og:image:height" content="720" />
         <meta property="og:locale" content="zh_CN" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Shtskysmile 的个人主页" />
+        <meta name="twitter:title" content={SITE_NAME} />
         <meta name="twitter:description" content="记录我的项目、技能与文章。" />
-        <meta
-          name="twitter:image"
-          content="https://shtskysmile.github.io/images/covers/cover.jpg"
-        />
+        <meta name="twitter:image" content={DEFAULT_OG_IMAGE} />
 
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Person",
             name: "Shtskysmile",
-            url: "https://shtskysmile.github.io",
+            url: SITE_URL,
             sameAs: ["https://github.com/Shtskysmile"],
           })}
         </script>
@@ -97,11 +81,6 @@ export default function HomePage() {
         right={
           <>
             <SitePurpose />
-            {/* 项目板块暂时隐藏，需要时取消注释
-            <Suspense fallback={<ProjectListFallback />}>
-              <ProjectList />
-            </Suspense>
-            */}
             <Suspense fallback={<BlogListFallback />}>
               <BlogList />
             </Suspense>

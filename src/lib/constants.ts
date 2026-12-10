@@ -1,6 +1,10 @@
 // Social links, GitHub config, and shared constants
 import type { BlogCategoryId } from "@/types/content";
 
+export const SITE_NAME = "Shtskysmile 的个人主页";
+export const SITE_URL = "https://shtskysmile.github.io";
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/covers/cover.jpg`;
+
 export const GITHUB_USERNAME = "Shtskysmile";
 export const GITHUB_AVATAR_URL = `https://avatars.githubusercontent.com/${GITHUB_USERNAME}`;
 export const GITHUB_REPOS_API = `https://api.github.com/users/${GITHUB_USERNAME}/repos`;

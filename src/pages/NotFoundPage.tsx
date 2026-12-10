@@ -33,7 +33,10 @@ export default function NotFoundPage() {
         <div className="relative mt-6 aspect-[3/4] w-full max-w-[16rem] overflow-hidden rounded-2xl border border-stone-200 shadow-sm dark:border-stone-700">
           {mascot === null ? (
             // 图集还没决定好：先留白，别先摆一张再换掉
-            <div className="h-full w-full bg-stone-200/70 dark:bg-stone-700/40" aria-hidden="true" />
+            <div
+              className="h-full w-full bg-stone-200/70 dark:bg-stone-700/40"
+              aria-hidden="true"
+            />
           ) : cover.art ? (
             <AnimeCover art={cover.art} src={cover.art.heroSrc} onError={cover.onError} />
           ) : (
