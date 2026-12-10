@@ -37,7 +37,7 @@ export default function BlogCard({ post, index, art }: BlogCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={prefersReduced ? { duration: 0 } : { duration: 0.35, delay: index * 0.06 }}
-      className="article-card group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-surface-card-light shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg dark:border-stone-700 dark:bg-surface-card-dark dark:hover:border-accent/40"
+      className="article-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/60 bg-white/80 shadow-sm backdrop-blur-sm transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/10 dark:border-stone-700/80 dark:bg-stone-950/75 dark:hover:border-accent/40"
       data-live2d-hover="article-card"
     >
       {/* 封面优先级：手动配的图 > 随机二次元图 > 内置 SVG */}
@@ -67,11 +67,7 @@ export default function BlogCard({ post, index, art }: BlogCardProps) {
         )}
 
         {!post.thumbnail && cover.art && (
-          <ArtCredit
-            art={cover.art}
-            variant="overlay"
-            className="absolute bottom-1.5 right-1.5"
-          />
+          <ArtCredit art={cover.art} variant="overlay" className="absolute bottom-1.5 right-1.5" />
         )}
       </div>
 

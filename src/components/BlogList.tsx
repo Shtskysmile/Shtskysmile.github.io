@@ -11,9 +11,8 @@ const shelfGroups = BLOG_CATEGORIES.filter((category) => category.id !== HIDDEN_
     shelves: (BLOG_SHELVES[category.id] ?? [])
       .map((shelf) => ({
         ...shelf,
-        count: allPosts.filter(
-          (post) => post.category === category.id && post.shelf === shelf.id,
-        ).length,
+        count: allPosts.filter((post) => post.category === category.id && post.shelf === shelf.id)
+          .length,
       }))
       .filter((shelf) => shelf.count > 0),
   }))
@@ -50,18 +49,18 @@ export default function BlogList() {
                 <Link
                   key={shelf.id}
                   to={`/categories/${category.id}?shelf=${encodeURIComponent(shelf.id)}`}
-                  className="group rounded-xl border border-stone-200 bg-white/60 p-3 transition-colors hover:border-accent/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:border-stone-700 dark:bg-stone-900/30 dark:hover:bg-stone-800/70"
+                  className="group rounded-xl border border-stone-200/80 bg-white/65 p-3.5 transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-white/95 hover:shadow-md hover:shadow-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:border-stone-800/90 dark:bg-stone-900/45 dark:hover:border-accent/40 dark:hover:bg-stone-900/80"
                 >
-                  <span className="flex items-center justify-between gap-3">
-                    <span className="flex min-w-0 items-center gap-2 text-sm font-medium text-stone-800 dark:text-stone-100">
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="flex min-w-0 items-center gap-2 text-sm font-medium text-stone-800 transition-colors group-hover:text-accent dark:text-stone-100">
                       <FolderOpen size={16} className="shrink-0 text-accent" />
                       <span className="truncate">{shelf.name}</span>
                     </span>
-                    <span className="shrink-0 text-xs tabular-nums text-stone-400">
+                    <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[11px] font-medium tabular-nums text-accent dark:bg-accent/20">
                       {shelf.count} 篇
                     </span>
                   </span>
-                  <span className="mt-2 block line-clamp-2 text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+                  <span className="mt-2 line-clamp-2 block text-xs leading-relaxed text-stone-500 dark:text-stone-400">
                     {shelf.description}
                   </span>
                 </Link>

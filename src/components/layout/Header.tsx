@@ -15,10 +15,10 @@ const NAV_CATEGORIES = BLOG_CATEGORIES.filter((category) => category.id !== HIDD
 const MOBILE_MENU_ID = "mobile-category-menu";
 
 function categoryLinkClass({ isActive }: { isActive: boolean }) {
-  return `transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+  return `rounded-full px-3 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
     isActive
-      ? "text-accent"
-      : "text-stone-500 hover:text-accent dark:text-stone-400 dark:hover:text-accent"
+      ? "bg-accent/15 font-medium text-accent dark:bg-accent/20"
+      : "text-stone-600 hover:bg-stone-200/60 hover:text-accent dark:text-stone-300 dark:hover:bg-stone-800/70 dark:hover:text-accent"
   }`;
 }
 
@@ -43,6 +43,7 @@ function Logo() {
 
 export default function Header({ onAbyssShortcut }: { onAbyssShortcut?: () => void }) {
   const [hidden, setHidden] = useState(false);
+  const hiddenRef = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -50,10 +51,17 @@ export default function Header({ onAbyssShortcut }: { onAbyssShortcut?: () => vo
   const location = useLocation();
   const prefersReduced = useReducedMotion();
 
+  const updateHidden = (next: boolean) => {
+    if (hiddenRef.current !== next) {
+      hiddenRef.current = next;
+      setHidden(next);
+    }
+  };
+
   useEffect(() => {
     // 菜单开着时不参与滚动隐藏：面板跟着 header 一起滑走会很突兀
     if (menuOpen) {
-      setHidden(false);
+      updateHidden(false);
       return;
     }
 
@@ -70,7 +78,7 @@ export default function Header({ onAbyssShortcut }: { onAbyssShortcut?: () => vo
 
       // Only auto-hide on mobile (below md breakpoint)
       if (window.innerWidth >= 768) {
-        setHidden(false);
+        updateHidden(false);
         lastScrollY.current = currentY;
         anchor.y = currentY;
         anchor.direction = 0;
@@ -92,10 +100,10 @@ export default function Header({ onAbyssShortcut }: { onAbyssShortcut?: () => vo
 
       if (dir < 0) {
         // Scrolling UP — show header immediately, no threshold
-        setHidden(false);
+        updateHidden(false);
       } else if (currentY - anchor.y > HIDE_DELTA && currentY > 60) {
         // Scrolling DOWN — only hide after accumulating HIDE_DELTA px
-        setHidden(true);
+        updateHidden(true);
       }
     };
 
@@ -147,11 +155,11 @@ export default function Header({ onAbyssShortcut }: { onAbyssShortcut?: () => vo
   return (
     <header
       data-header-hidden={hidden}
-      className={`sticky top-0 z-40 border-b border-stone-200 bg-surface-light/80 backdrop-blur-md transition duration-300 dark:border-stone-800 dark:bg-surface-dark/80 ${
+      className={`sticky top-0 z-40 border-b border-white/50 bg-white/75 backdrop-blur-md transition-transform duration-300 dark:border-white/10 dark:bg-stone-950/75 ${
         hidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      <div className="flex items-center gap-5 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5 sm:px-6">
         <div className="flex shrink-0 items-center gap-3">
           <a
             href="/"
@@ -223,7 +231,7 @@ export default function Header({ onAbyssShortcut }: { onAbyssShortcut?: () => vo
             aria-label={menuOpen ? "关闭分类菜单" : "打开分类菜单"}
             aria-expanded={menuOpen}
             aria-controls={MOBILE_MENU_ID}
-            className="flex items-center justify-center rounded-full p-2 text-stone-700 transition-colors hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 md:hidden dark:text-stone-300 dark:hover:bg-stone-800"
+            className="flex items-center justify-center rounded-full p-2 text-stone-700 transition-colors hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 dark:text-stone-300 dark:hover:bg-stone-800 md:hidden"
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -239,7 +247,7 @@ export default function Header({ onAbyssShortcut }: { onAbyssShortcut?: () => vo
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
             transition={prefersReduced ? { duration: 0 } : { duration: 0.18 }}
-            className="absolute inset-x-0 top-full border-b border-stone-200 bg-surface-light shadow-lg md:hidden dark:border-stone-800 dark:bg-surface-dark"
+            className="absolute inset-x-0 top-full border-b border-stone-200 bg-surface-light shadow-lg dark:border-stone-800 dark:bg-surface-dark md:hidden"
           >
             <nav id={MOBILE_MENU_ID} aria-label="文章分类">
               <ul className="flex flex-col gap-1 px-4 py-3 text-sm sm:px-6">

@@ -2,7 +2,7 @@ import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, Mail, Send, Twitter, Youtube } from "lucide-react";
+import { Github, Mail, Send, Sparkles, Twitter, Youtube } from "lucide-react";
 import Card from "@/components/ui/Card";
 import SocialButton from "@/components/ui/SocialButton";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -35,10 +35,23 @@ export default function ProfileCard() {
   const [preview, rest] = splitMarkdown(profileMd);
 
   return (
-    <Card className="overflow-hidden p-0">
-      <div className="relative px-4 pb-4 pt-4">
-        {/* Avatar */}
-        <div className="mb-3">
+    <Card className="overflow-hidden !p-0">
+      {/* Anime-style gradient cover banner */}
+      <div
+        aria-hidden="true"
+        className="relative h-24 w-full overflow-hidden bg-gradient-to-br from-sky-200/80 via-indigo-200/70 to-pink-200/75 dark:from-indigo-950/90 dark:via-slate-900/90 dark:to-purple-950/80"
+      >
+        <div className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-white/35 blur-2xl dark:bg-accent/20" />
+        <div className="absolute -bottom-6 left-8 h-24 w-24 rounded-full bg-pink-300/30 blur-2xl dark:bg-pink-500/15" />
+        <Sparkles
+          size={15}
+          className="absolute right-4 top-3.5 text-white/75 dark:text-indigo-300/60"
+        />
+      </div>
+
+      <div className="relative px-5 pb-5">
+        {/* Avatar overlapping banner */}
+        <div className="-mt-12 mb-3 flex items-end justify-between gap-3">
           <img
             src={GITHUB_AVATAR_URL}
             alt="Shtskysmile 头像"
@@ -46,12 +59,16 @@ export default function ProfileCard() {
             height={112}
             loading="eager"
             data-live2d-hover="avatar"
-            className="h-28 w-28 rounded-full border-4 border-surface-card-light object-cover shadow-lg dark:border-surface-card-dark"
+            className="h-24 w-24 rounded-full border-4 border-white/95 object-cover shadow-lg shadow-accent/20 ring-2 ring-accent/25 transition-transform duration-300 hover:scale-105 dark:border-stone-900/95 dark:ring-accent/35"
           />
+          <span className="mb-1 inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-accent dark:bg-accent/20">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            PKU · RL &amp; Infra
+          </span>
         </div>
 
         {/* Name */}
-        <h1 className="mb-3 font-heading text-2xl text-stone-800 dark:text-stone-100">
+        <h1 className="mb-3 font-heading text-2xl tracking-tight text-stone-800 dark:text-stone-100">
           Shtskysmile
         </h1>
 

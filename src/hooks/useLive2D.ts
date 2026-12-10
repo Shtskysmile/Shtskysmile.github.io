@@ -100,6 +100,7 @@ export function useLive2D(): UseLive2DReturn {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const priorityRef = useRef(false);
   const lastHoverRef = useRef<Element | null>(null);
+  const lastEventTargetRef = useRef<EventTarget | null>(null);
   const dragRef = useRef({ dragging: false, startX: 0, offsetRight: 0 });
   const containerRef = useRef<HTMLElement | null>(null);
 
@@ -268,7 +269,12 @@ export function useLive2D(): UseLive2DReturn {
     if (!config) return;
 
     const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as Element;
+      if (priorityRef.current || e.target === lastEventTargetRef.current) return;
+      lastEventTargetRef.current = e.target;
+
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+
       for (const entry of config.mouseover) {
         const matched = target.closest(entry.selector);
         if (matched) {

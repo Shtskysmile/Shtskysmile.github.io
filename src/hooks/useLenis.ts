@@ -8,17 +8,20 @@ export function useLenis() {
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
-    if (prefersReduced) {
+    const isFinePointer =
+      typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches;
+
+    if (prefersReduced || !isFinePointer) {
       lenisRef.current?.destroy();
       lenisRef.current = null;
       return;
     }
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 0.85,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 2,
+      touchMultiplier: 1.5,
     });
 
     lenisRef.current = lenis;

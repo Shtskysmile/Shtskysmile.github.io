@@ -23,8 +23,8 @@ export default function HeadpatCard() {
           <h2 id="headpat-title" className="text-sm font-medium text-stone-700 dark:text-stone-200">
             香子兰的摸摸头
           </h2>
-          <span className="flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <span className="flex items-center gap-1.5 rounded-full border border-violet-300/40 bg-violet-100/60 px-2.5 py-0.5 text-[11px] text-violet-700 dark:border-violet-400/20 dark:bg-violet-950/40 dark:text-violet-300">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
             {isSecret ? "今日份快乐已签收" : "今天也在等你"}
           </span>
         </div>

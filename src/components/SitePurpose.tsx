@@ -40,12 +40,15 @@ export default function SitePurpose() {
           这个主页大致是拿来干这几件事的。
         </p>
 
-        <ul className="flex flex-col gap-3.5">
+        <ul className="flex flex-col gap-2.5">
           {PURPOSES.map((item) => (
-            <li key={item.key} className="flex items-start gap-3">
+            <li
+              key={item.key}
+              className="flex items-start gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-white/60 dark:hover:bg-stone-900/50"
+            >
               <span
                 aria-hidden="true"
-                className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-xs font-semibold text-accent dark:bg-accent/20"
+                className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-accent/20 bg-gradient-to-br from-accent/15 to-purple-400/15 text-xs font-semibold text-accent dark:border-accent/30 dark:from-accent/25 dark:to-purple-500/20"
               >
                 {item.key}
               </span>

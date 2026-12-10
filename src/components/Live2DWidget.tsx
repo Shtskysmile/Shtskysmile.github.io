@@ -14,12 +14,13 @@ export default function Live2DWidget() {
   const [isMobile, setIsMobile] = useState(false);
   const prefersReduced = useReducedMotion();
 
-  // Detect mobile viewport and listen for resize
+  // Detect mobile viewport via media query instead of firing on every resize pixel
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
+    const query = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
+    const update = () => setIsMobile(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
 
   const handleScrollTop = () => {
@@ -55,7 +56,7 @@ export default function Live2DWidget() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={prefersReduced ? { duration: 0 } : { duration: 0.2 }}
-            className="absolute -top-2 right-3 z-40 max-w-[220px] -translate-y-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs text-stone-700 shadow-md dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
+            className="absolute -top-2 right-3 z-40 max-w-[220px] -translate-y-full rounded-2xl border border-accent/25 bg-white/90 px-3.5 py-2 text-xs leading-relaxed text-stone-700 shadow-lg shadow-accent/10 backdrop-blur-md dark:border-accent/30 dark:bg-stone-900/90 dark:text-stone-200"
           >
             {message}
           </motion.div>
@@ -63,7 +64,7 @@ export default function Live2DWidget() {
       </AnimatePresence>
 
       {/* Tool buttons (visible on hover, z-50 to sit above the canvas) */}
-      <div className="absolute right-2 top-12 z-50 flex flex-col gap-1 opacity-0 transition-opacity group-hover:opacity-100 [.waifu-container:hover_&]:opacity-100">
+      <div className="absolute right-2 top-12 z-50 flex flex-col gap-1.5 rounded-full border border-white/50 bg-white/75 p-1 opacity-0 shadow-sm backdrop-blur-md transition-opacity group-hover:opacity-100 dark:border-white/10 dark:bg-stone-900/75 [.waifu-container:hover_&]:opacity-100">
         <button
           onClick={handleScrollTop}
           aria-label="回到顶部"

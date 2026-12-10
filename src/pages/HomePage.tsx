@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Grid from "@/components/layout/Grid";
 import ProfileCard from "@/components/ProfileCard";
@@ -38,7 +38,19 @@ function BlogListFallback() {
 
 export default function HomePage() {
   // Smooth scroll only on the home page – blog pages don't need it
-  useLenis();
+  const { scrollTo } = useLenis();
+  const [mountLive2D, setMountLive2D] = useState(false);
+
+  // 延迟加载 Live2D（661KB JS + 1.2MB 贴图 + WebGL），避免阻塞首屏渲染与滚动交互
+  useEffect(() => {
+    const ric = window.requestIdleCallback;
+    if (typeof ric === "function") {
+      const id = ric(() => setMountLive2D(true), { timeout: 1500 });
+      return () => window.cancelIdleCallback?.(id);
+    }
+    const timer = setTimeout(() => setMountLive2D(true), 800);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <>
@@ -96,10 +108,12 @@ export default function HomePage() {
           </>
         }
       />
-      <BackToTop />
-      <Suspense fallback={null}>
-        <Live2DWidget />
-      </Suspense>
+      <BackToTop onScrollTop={() => scrollTo(0)} />
+      {mountLive2D && (
+        <Suspense fallback={null}>
+          <Live2DWidget />
+        </Suspense>
+      )}
     </>
   );
 }

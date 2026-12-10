@@ -52,20 +52,22 @@ input[type="submit"],
   }
 
   /* 整页固定背景：图片一层、暗化遮罩一层。
-     两者都在 z-index: -1。html 没设背景，所以 body 的背景会被提升为
-     画布背景画在最底层，不会挡住这两层。 */
+     两者都在 z-index: -1，并提升为独立 GPU 合成层，避免滚动时重绘整屏模糊。 */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
+    pointer-events: none;
+    contain: strict;
+    will-change: transform;
     background-image: url("/images/bg/scenery.jpg");
     background-size: cover;
     background-position: center;
     /* 原图只有 900px 宽，放大后靠模糊掩盖插值痕迹；
        模糊会让边缘透出底色，所以再放大一点点盖住 */
-    filter: blur(3px) saturate(1.05);
-    transform: scale(1.06);
+    filter: blur(3px) saturate(1.08);
+    transform: translate3d(0, 0, 0) scale(1.06);
   }
 
   body::after {
@@ -73,11 +75,13 @@ input[type="submit"],
     position: fixed;
     inset: 0;
     z-index: -1;
-    @apply bg-black/35;
+    pointer-events: none;
+    contain: strict;
+    @apply bg-slate-950/25;
   }
 
   .dark body::after {
-    @apply bg-black/65;
+    @apply bg-black/60;
   }
 
   /* Scrollbar */
@@ -284,12 +288,27 @@ input[type="submit"],
   animation: image-preview-backdrop-enter 220ms ease-out both;
 }
 
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.card-enter {
+  animation: card-enter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* ── 内容面板 ── */
 /* 整页背景是暗化的风景图，标题/正文直接铺在图上对比度不够，
-   所以列表页与阅读页的主内容都垫一层半透明面板。 */
+   所以列表页与阅读页的主内容都垫一层半透明磨砂玻璃面板。 */
 @layer components {
   .surface-panel {
-    @apply rounded-2xl bg-surface-card-light/85 shadow-sm backdrop-blur-md dark:bg-surface-card-dark/85;
+    @apply rounded-2xl border border-white/60 bg-white/80 shadow-[0_8px_32px_rgba(124,141,186,0.12)] ring-1 ring-inset ring-white/50 backdrop-blur-md dark:border-white/10 dark:bg-stone-950/75 dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)] dark:ring-white/5;
   }
 }
 
