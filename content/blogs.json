@@ -1,5 +1,15 @@
 [
   {
+    "title": "分布式系统与 RL Infra 入门：从集合通信到跨机房异步训练",
+    "description": "从进程、网络和集合通信出发，推导分布式训练、训推分离、增量权重同步与异步策略修正，并结合跨机房案例、八周实验路线和面试自测。",
+    "tags": ["分布式系统", "RL Infra", "集合通信", "异步训练", "跨机房"],
+    "author": "Shtskysmile",
+    "publishDate": "2026-11-23",
+    "blogUrl": "distributed-rl-infra-guide.md",
+    "category": "study",
+    "readingMinutes": 45
+  },
+  {
     "title": "纯 rank 无 pub：电子科大计算机 1/163 的保研记",
     "description": "电子科大计算机 rank 1/163，没有 pub，二月只有一篇期刊在投。从学长的一番话讲到软微、AIDS、人苏、高瓴、清深的夏令营，按时间顺序记下这一年。",
     "tags": ["保研", "夏令营", "电子科大", "无 pub", "经验"],
@@ -12,7 +22,7 @@
   },
   {
     "title": "具身智能算法面试复习：从 VLM 到 VLA",
-    "description": "面向熟悉大模型微调、刚接触具身智能的求职者，梳理 VLM/VLA、SLAM/Nav2、示范学习、数据闭环、训练部署，并细讲 Jev 相关 RLCD 独立实现论文。",
+    "description": "面向熟悉大模型微调、刚接触具身智能的求职者，按机器人任务闭环讲解 VLM/VLA、动作学习、数据工程、训练评估、强化学习、SLAM/Nav2 与云边部署，并以 OpenJev-RLCD 论文讨论决策置信度。",
     "tags": ["具身智能", "VLM", "VLA", "机器人学习", "面试", "模仿学习", "SLAM", "Nav2", "Jev", "RLCD"],
     "author": "Shtskysmile",
     "publishDate": "2026-10-26",
